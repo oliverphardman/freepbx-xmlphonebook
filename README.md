@@ -96,12 +96,8 @@ composer install
 composer test
 ```
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/). release-please keeps a release pull request
-open with the next version and changelog; merging it publishes the release and its module archive.
-
-release-please runs as a GitHub App, so that its pull requests trigger CI. Install the app on the repository with write
-access to contents, issues and pull requests, then set the `RELEASE_PLEASE_APP_CLIENT_ID` variable and the
-`RELEASE_PLEASE_APP_PRIVATE_KEY` secret.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for hooks, commit conventions and releases, and [SECURITY.md](SECURITY.md) to
+report a vulnerability.
 
 ## Licence
 
