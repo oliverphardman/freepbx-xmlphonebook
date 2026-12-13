@@ -1,8 +1,15 @@
 # XML Phonebook for FreePBX 17
 
+> [!WARNING]
+> IP spoofing is a thing. This module is designed for use with crappy SIP phones that don't support LDAPS, mTLS or
+> something more secure. Use at your own risk!
+
 Serves Contact Manager groups to desk phones as XML phone books for several phone brands.
 Each rule in **Applications > XML Phonebook** lets an IP address or network read selected groups. Unlisted addresses
 get `403 Forbidden`. A client matching several rules sees the groups of all of them. Private groups are never served.
+
+For open access, add a rule for `0.0.0.0/0` (IPv4) or `::/0` (IPv6). Anyone who can reach the web server can then
+download that rule's groups.
 
 ## Formats
 

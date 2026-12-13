@@ -24,8 +24,8 @@ final class IpNetwork
         if ($prefix === null) {
             return new self($address, $bits);
         }
-        if (!ctype_digit($prefix) || (int) $prefix < 1 || (int) $prefix > $bits) {
-            throw new InvalidArgumentException(sprintf('The prefix length must be between 1 and %d.', $bits));
+        if (!ctype_digit($prefix) || (int) $prefix > $bits) {
+            throw new InvalidArgumentException(sprintf('The prefix length must be between 0 and %d.', $bits));
         }
 
         $network = new self($address, (int) $prefix);
@@ -49,6 +49,11 @@ final class IpNetwork
         return $address !== null
             && strlen($address) === strlen($this->address)
             && ($address & $this->mask()) === $this->address;
+    }
+
+    public function coversEveryAddress(): bool
+    {
+        return $this->prefix === 0;
     }
 
     public function __toString(): string

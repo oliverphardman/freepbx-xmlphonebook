@@ -19,6 +19,10 @@ final class IpNetworkTest extends TestCase
             'IPv6 subnet' => ['fd00::/8', 'fd12::1', true],
             'family mismatch' => ['10.20.0.0/24', 'fd12::1', false],
             'garbage client' => ['10.20.0.0/24', 'unknown', false],
+            'every IPv4 address' => ['0.0.0.0/0', '203.0.113.9', true],
+            'every IPv6 address' => ['::/0', '2001:db8::1', true],
+            'every IPv4 excludes IPv6' => ['0.0.0.0/0', '2001:db8::1', false],
+            'every IPv4 excludes garbage' => ['0.0.0.0/0', 'unknown', false],
         ];
     }
 
@@ -30,7 +34,7 @@ final class IpNetworkTest extends TestCase
 
     public static function invalid(): array
     {
-        return [[''], ['phone'], ['10.20.0.300'], ['10.20.0.0/33'], ['0.0.0.0/0'], ['10.0.0.0/x'], ['10.20.0.50/24']];
+        return [[''], ['phone'], ['10.20.0.300'], ['10.20.0.0/33'], ['10.0.0.0/0'], ['10.0.0.0/-1'], ['10.0.0.0/x'], ['10.20.0.50/24']];
     }
 
     #[DataProvider('invalid')]
@@ -38,6 +42,14 @@ final class IpNetworkTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         IpNetwork::fromString($value);
+    }
+
+    public function testKnowsWhenItCoversEveryAddress(): void
+    {
+        self::assertTrue(IpNetwork::fromString('0.0.0.0/0')->coversEveryAddress());
+        self::assertTrue(IpNetwork::fromString('::/0')->coversEveryAddress());
+        self::assertFalse(IpNetwork::fromString('0.0.0.0/1')->coversEveryAddress());
+        self::assertSame('0.0.0.0/0', (string) IpNetwork::fromString('0.0.0.0/0'));
     }
 
     public function testNormalisesToCanonicalText(): void

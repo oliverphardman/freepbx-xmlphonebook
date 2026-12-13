@@ -7,6 +7,11 @@
 	<?php if ($error !== null): ?>
 		<div class="alert alert-danger"><?= $escape($error) ?></div>
 	<?php endif; ?>
+	<?php foreach ($rules as $rule): ?>
+		<?php if ($rule->network->coversEveryAddress()): ?>
+			<div class="alert alert-warning"><?= $escape(sprintf(_('Open access: the rule for %s lets anyone who can reach this server download its groups.'), $rule->network)) ?></div>
+		<?php endif; ?>
+	<?php endforeach; ?>
 	<a class="btn btn-default" href="config.php?display=xmlphonebook&amp;view=form"><i class="fa fa-plus"></i> <?= _('Add rule') ?></a>
 	<table class="table table-striped">
 		<thead>

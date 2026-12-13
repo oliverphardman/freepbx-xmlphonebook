@@ -13,6 +13,7 @@ $selected = array_map('intval', (array) ($values['groups'] ?? []));
 		<div class="form-group">
 			<label for="network"><?= _('IP address or network') ?></label>
 			<input class="form-control" id="network" name="network" required maxlength="43" placeholder="10.20.0.50 or 10.20.0.0/24" value="<?= $escape($values['network'] ?? '') ?>">
+			<p class="help-block"><?= _('Use 0.0.0.0/0 (IPv4) or ::/0 (IPv6) to let any address read the selected groups.') ?></p>
 		</div>
 		<div class="form-group">
 			<label for="description"><?= _('Description') ?></label>
