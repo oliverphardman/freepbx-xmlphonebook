@@ -43,15 +43,14 @@
 	</form>
 
 	<h2><?= _('Phones seen') ?></h2>
-	<p><?= _('URLs end /phonebook_grandstream.xml, /phonebook_yealink.xml, /phonebook_cisco.xml, /phonebook_snom.xml or /phonebook_polycom.xml. Add ?phone=NAME to label a phone; the name does not affect access.') ?></p>
+	<p><?= _('URLs end /phonebook_grandstream.xml, /phonebook_yealink.xml, /phonebook_cisco.xml, /phonebook_snom.xml or /phonebook_polycom.xml.') ?></p>
 	<table class="table table-striped">
 		<thead>
-			<tr><th><?= _('Name') ?></th><th><?= _('IP address') ?></th><th><?= _('Last request') ?></th></tr>
+			<tr><th><?= _('IP address') ?></th><th><?= _('Last request') ?></th></tr>
 		</thead>
 		<tbody>
 		<?php foreach ($clients as $client): ?>
 			<tr>
-				<td><?= $client['name'] === '' ? '&mdash;' : $escape($client['name']) ?></td>
 				<td><?= $escape($client['ip']) ?></td>
 				<td><?= $escape(date('Y-m-d H:i:s T', $client['seen'])) ?></td>
 			</tr>

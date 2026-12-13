@@ -23,7 +23,7 @@ AccessPolicy --> FeedController : group IDs
 alt no matching rule
     FeedController --> Phone : 403
 else allowed
-    FeedController -> ClientLog : record(ip, phone)
+    FeedController -> ClientLog : record(ip)
     FeedController -> PhonebookBuilder : build(group IDs)
     alt cache on and fresh
         PhonebookBuilder --> FeedController : cached XML

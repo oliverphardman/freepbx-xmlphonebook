@@ -23,10 +23,6 @@ Polycom phones fetch fixed names from a provisioning server, so `000000000000-di
 
 - **Cache** (off by default): keeps the generated XML for up to 1440 minutes. Access rules are still checked on every
   request. Contact changes wait for the cache to expire; saving the setting clears it.
-- **Phone names**: a URL ending `/phonebook.xml?phone=NAME` labels the phone in the "Phones seen" list. Names may use
-  letters, digits, spaces and `_.:-`, up to 64 characters. They are not authentication. Grandstream phones, including
-  the E129, append `/phonebook.xml` to the server path, so set it to
-  `<server>:<port>/xmlphonebook/phonebook.xml?phone=NAME&_=`.
 
 ## Install
 

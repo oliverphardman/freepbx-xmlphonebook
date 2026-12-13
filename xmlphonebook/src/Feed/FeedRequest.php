@@ -12,7 +12,6 @@ final class FeedRequest
         public readonly PhonebookFormat $format = PhonebookFormat::Grandstream,
         public readonly int $page = 1,
         public readonly string $url = '',
-        public readonly mixed $phone = null,
     ) {
     }
 
@@ -33,7 +32,7 @@ final class FeedRequest
         $scheme = empty($server['HTTPS']) || $server['HTTPS'] === 'off' ? 'http' : 'https';
         $url = "$scheme://$host/xmlphonebook/phonebook_{$format->value}.xml";
 
-        return new self($format, $page, $url, $query['phone'] ?? null);
+        return new self($format, $page, $url);
     }
 
     public function formatter(): PhonebookFormatter
@@ -56,11 +55,6 @@ final class FeedRequest
 
     private function pageUrl(int $page): string
     {
-        $query = ['page' => $page];
-        if (is_string($this->phone)) {
-            $query['phone'] = $this->phone;
-        }
-
-        return "$this->url?" . http_build_query($query);
+        return "$this->url?" . http_build_query(['page' => $page]);
     }
 }

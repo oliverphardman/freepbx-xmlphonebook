@@ -84,24 +84,27 @@ final class CacheAndClientTest extends TestCase
         (new Settings(new ArrayStore()))->setCacheMinutes($value);
     }
 
-    public function testKeepsOneEntryPerPhoneAndIgnoresUnsafeNames(): void
+    public function testKeepsOneEntryPerAddressMostRecentFirst(): void
     {
         $log = new ClientLog(new ArrayStore(), fn (): int => ++$this->now);
-        foreach (['desk', 'desk', '<script>', ['x'], null, str_repeat('a', 65), "desk\n"] as $name) {
-            $log->record('10.0.0.1', $name);
+        foreach (['10.0.0.1', '10.0.0.2', '10.0.0.1'] as $ip) {
+            $log->record($ip);
         }
 
-        self::assertSame(['', 'desk'], array_column($log->recent(), 'name'));
+        self::assertSame(
+            [['ip' => '10.0.0.1', 'seen' => 1003], ['ip' => '10.0.0.2', 'seen' => 1002]],
+            $log->recent(),
+        );
     }
 
     public function testForgetsTheOldestPhonesBeyondTheLimit(): void
     {
         $log = new ClientLog(new ArrayStore(), fn (): int => ++$this->now);
         for ($i = 0; $i <= 200; $i++) {
-            $log->record('10.0.0.1', "phone$i");
+            $log->record("10.0.1.$i");
         }
 
         self::assertCount(200, $log->recent());
-        self::assertNotContains('phone0', array_column($log->recent(), 'name'));
+        self::assertNotContains('10.0.1.0', array_column($log->recent(), 'ip'));
     }
 }

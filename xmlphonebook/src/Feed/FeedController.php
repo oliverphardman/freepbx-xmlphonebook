@@ -25,7 +25,7 @@ final class FeedController
             if ($groupIds === []) {
                 return Response::error(403, 'Forbidden');
             }
-            $this->record($clientIp, $request->phone);
+            $this->record($clientIp);
 
             return Response::xml(($this->phonebooks)($request)->build($groupIds));
         } catch (Throwable $error) {
@@ -35,10 +35,10 @@ final class FeedController
         }
     }
 
-    private function record(string $clientIp, mixed $phone): void
+    private function record(string $clientIp): void
     {
         try {
-            $this->clients->record($clientIp, $phone);
+            $this->clients->record($clientIp);
         } catch (Throwable $error) {
             ($this->log)("xmlphonebook: could not record the request from $clientIp: {$error->getMessage()}");
         }

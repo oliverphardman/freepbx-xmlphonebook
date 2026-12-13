@@ -22,7 +22,7 @@ final class FormatTest extends TestCase
 
     private function render(PhonebookFormat $format, array $contacts, int $page = 1): SimpleXMLElement
     {
-        $request = new FeedRequest($format, $page, 'http://pbx/xmlphonebook/phonebook_cisco.xml', 'desk');
+        $request = new FeedRequest($format, $page, 'http://pbx/xmlphonebook/phonebook_cisco.xml');
 
         return simplexml_load_string($request->formatter()->format($contacts));
     }
@@ -83,7 +83,7 @@ final class FormatTest extends TestCase
 
         self::assertCount(32, $first->DirectoryEntry);
         self::assertSame(['Dial', 'Exit', 'Next'], array_map('strval', $first->xpath('//SoftKeyItem/Name')));
-        self::assertSame('http://pbx/xmlphonebook/phonebook_cisco.xml?page=2&phone=desk', (string) $first->xpath('//SoftKeyItem/URL')[2]);
+        self::assertSame('http://pbx/xmlphonebook/phonebook_cisco.xml?page=2', (string) $first->xpath('//SoftKeyItem/URL')[2]);
         self::assertCount(6, $last->DirectoryEntry);
         self::assertSame(['Dial', 'Exit', 'Previous'], array_map('strval', $last->xpath('//SoftKeyItem/Name')));
     }
@@ -95,7 +95,7 @@ final class FormatTest extends TestCase
 
     public function testReadsTheRequest(): void
     {
-        $request = FeedRequest::fromGlobals(['format' => 'cisco', 'page' => '3', 'phone' => 'desk'], self::SERVER);
+        $request = FeedRequest::fromGlobals(['format' => 'cisco', 'page' => '3'], self::SERVER);
 
         self::assertSame(PhonebookFormat::Cisco, $request->format);
         self::assertSame(3, $request->page);

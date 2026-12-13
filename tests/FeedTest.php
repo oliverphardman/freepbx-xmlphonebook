@@ -64,11 +64,11 @@ final class FeedTest extends TestCase
     public function testRecordsOnlyAllowedPhones(): void
     {
         $controller = $this->controller($this->createStub(ContactSource::class));
-        $controller->handle('10.20.0.2', new FeedRequest(phone: 'intruder'));
+        $controller->handle('10.20.0.2', new FeedRequest());
         self::assertSame([], $this->clients->recent());
 
-        $controller->handle('10.20.0.50', new FeedRequest(phone: 'reception'));
-        self::assertSame([['ip' => '10.20.0.50', 'name' => 'reception', 'seen' => 100]], $this->clients->recent());
+        $controller->handle('10.20.0.50', new FeedRequest());
+        self::assertSame([['ip' => '10.20.0.50', 'seen' => 100]], $this->clients->recent());
     }
 
     public function testAnEmptyBookIsStillValidXml(): void
