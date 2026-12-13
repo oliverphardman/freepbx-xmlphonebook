@@ -3,7 +3,8 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "initial-version": "17.0.3",
+      "initial-version": "17.0.1",
+      "versioning": "always-bump-patch",
       "include-component-in-tag": false,
       "draft": true,
       "force-tag-creation": true,
