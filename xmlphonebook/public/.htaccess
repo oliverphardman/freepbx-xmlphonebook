@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^phonebook(?:_(grandstream|yealink|cisco|snom|polycom))?\.xml$ phonebook.php?format=$1 [L,QSA]
+RewriteRule ^(?:000000000000|[0-9a-fA-F]{12})-directory\.xml$ phonebook.php?format=polycom [L,QSA]

@@ -1,0 +1,29 @@
+<module>
+	<rawname>xmlphonebook</rawname>
+	<repo>unsupported</repo>
+	<name>XML Phonebook</name>
+	<version>17.0.3</version>
+	<publisher>Oliver Hardman</publisher>
+	<license>GPLv3+</license>
+	<licenselink>http://www.gnu.org/licenses/gpl-3.0.txt</licenselink>
+	<category>Applications</category>
+	<description>Serves Contact Manager groups to desk phones as XML phone books, restricted by IP address.</description>
+	<menuitems>
+		<xmlphonebook>XML Phonebook</xmlphonebook>
+	</menuitems>
+	<depends>
+		<version>17.0.1</version>
+		<module>contactmanager ge 17.0.1</module>
+	</depends>
+	<supported>
+		<version>17.0</version>
+	</supported>
+	<database>
+		<table name="xmlphonebook_rules">
+			<field name="id" type="integer" primaryKey="true" autoincrement="true"/>
+			<field name="network" type="string" length="43"/>
+			<field name="description" type="string" length="100"/>
+			<field name="group_ids" type="text"/>
+		</table>
+	</database>
+</module>

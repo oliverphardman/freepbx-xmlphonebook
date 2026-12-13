@@ -1,0 +1,24 @@
+{
+    "name": "oliverphardman/freepbx-xmlphonebook",
+    "description": "FreePBX module serving Contact Manager groups as an XML phone book.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-xmlwriter": "*"
+    },
+    "require-dev": {
+        "ext-pdo_sqlite": "*",
+        "ext-simplexml": "*",
+        "phpunit/phpunit": "^11.5"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
