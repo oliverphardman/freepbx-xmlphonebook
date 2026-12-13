@@ -30,12 +30,10 @@ Polycom phones fetch fixed names from a provisioning server, so `000000000000-di
 
 ## Install
 
-Back up FreePBX first. Then, as root on the PBX, from a copy of this repository:
+Back up FreePBX first. Then, as root on the PBX, install the latest release:
 
 ```bash
-cp -r xmlphonebook /var/www/html/admin/modules/
-chown -R asterisk:asterisk /var/www/html/admin/modules/xmlphonebook
-fwconsole ma install xmlphonebook
+fwconsole ma downloadinstall https://github.com/oliverphardman/freepbx-xmlphonebook/releases/latest/download/xmlphonebook.tar.gz
 fwconsole reload
 ```
 
@@ -97,3 +95,10 @@ To remove the site, run `a2dissite xmlphonebook-http` and reload Apache.
 composer install
 composer test
 ```
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). release-please keeps a release pull request
+open with the next version and changelog; merging it publishes the release and its module archive.
+
+## Licence
+
+[GPL-3.0-or-later](LICENSE).

@@ -1,0 +1,32 @@
+@startuml release
+title Release flow
+
+actor Developer
+participant "main" as main
+participant "Release workflow" as workflow
+participant "CI" as ci
+participant "release-please" as please
+participant "GitHub release" as release
+actor "PBX admin" as admin
+
+Developer -> main : push or merge Conventional Commits
+main -> workflow : push
+workflow -> ci : validate, lint and test on PHP 8.2, 8.3 and 8.4
+ci --> workflow : passed
+workflow -> please : run
+
+alt releasable commits since the last release
+  please -> main : open or update the release pull request\n(module.xml version and CHANGELOG.md)
+end
+
+Developer -> main : merge the release pull request
+main -> workflow : push
+workflow -> ci : test
+ci --> workflow : passed
+workflow -> please : run
+please -> release : create the version tag and release
+workflow -> workflow : check module.xml matches the version\nbuild xmlphonebook.tar.gz
+workflow -> release : attach xmlphonebook.tar.gz
+
+admin -> release : fwconsole ma downloadinstall <url>
+@enduml
