@@ -43,7 +43,8 @@ jobs:
       - name: Check the module version matches the release
         env:
           VERSION: ${{ needs.release-please.outputs.version }}
-        run: php -r 'exit((string) simplexml_load_file("xmlphonebook/module.xml")->version === getenv("VERSION") ? 0 : 1);'
+        run: |
+          php -r 'exit((string) simplexml_load_file("xmlphonebook/module.xml")->version === getenv("VERSION") ? 0 : 1);'
       - name: Build the module archive
         run: |
           cp LICENSE xmlphonebook/
