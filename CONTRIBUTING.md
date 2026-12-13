@@ -33,8 +33,8 @@ Format: `type(scope): summary`, for example `fix(xmlphonebook): skip contacts wi
 | `deps` | Dependency updates | Dependencies |
 | `refactor`, `docs`, `test`, `ci`, `chore` | Everything else | Hidden |
 
-The major version follows the FreePBX major version, so discuss breaking changes before marking a commit with `!` or a
-`BREAKING CHANGE:` footer.
+Versions follow FreePBX, so every release raises only the last number, including breaking changes. To move to a new
+FreePBX major version, add a `Release-As: 18.0.1` footer to a commit.
 
 ## Pre-commit checks
 
