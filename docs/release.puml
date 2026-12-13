@@ -5,7 +5,7 @@ actor Developer
 participant "main" as main
 participant "Release workflow" as workflow
 participant "CI" as ci
-participant "release-please" as please
+participant "release-please\n(oliver-release-bot)" as please
 participant "GitHub release" as release
 actor "PBX admin" as admin
 
