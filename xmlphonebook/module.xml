@@ -7,7 +7,7 @@
 	<license>GPLv3+</license>
 	<licenselink>http://www.gnu.org/licenses/gpl-3.0.txt</licenselink>
 	<category>Applications</category>
-	<description>Serves Contact Manager groups to desk phones as XML phone books, restricted by IP address.</description>
+	<description>FreePBX module serving Contact Manager groups as an XML phone book.</description>
 	<menuitems>
 		<xmlphonebook>XML Phonebook</xmlphonebook>
 	</menuitems>
