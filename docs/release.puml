@@ -24,9 +24,10 @@ main -> workflow : push
 workflow -> ci : test
 ci --> workflow : passed
 workflow -> please : run
-please -> release : create the version tag and release
+please -> release : create the version tag and a draft release
 workflow -> workflow : check module.xml matches the version\nbuild xmlphonebook.tar.gz
-workflow -> release : attach xmlphonebook.tar.gz
+workflow -> release : attach xmlphonebook.tar.gz to the draft
+workflow -> release : publish, making the release immutable
 
 admin -> release : fwconsole ma downloadinstall <url>
 @enduml
