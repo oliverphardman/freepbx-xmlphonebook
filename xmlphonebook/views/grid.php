@@ -44,7 +44,9 @@
 			<input class="form-control" type="number" id="cacheMinutes" name="cacheMinutes" min="0" max="1440" required value="<?= $cacheMinutes ?>">
 			<p class="help-block"><?= _('While cached, contact changes are not served until it expires. Saving clears the cache.') ?></p>
 		</div>
-		<button type="submit" class="btn btn-primary"><?= _('Save') ?></button>
+		<div class="form-group">
+			<button type="submit" class="btn btn-primary"><?= _('Save') ?></button>
+		</div>
 	</form>
 
 	<h2><?= _('Phones seen') ?></h2>
