@@ -20,6 +20,7 @@ use FreePBX\modules\Xmlphonebook\Feed\FeedController;
 use FreePBX\modules\Xmlphonebook\Feed\FeedRequest;
 use FreePBX\modules\Xmlphonebook\Feed\LivePhonebookBuilder;
 use FreePBX\modules\Xmlphonebook\Feed\PhonebookBuilder;
+use FreePBX\modules\Xmlphonebook\Feed\PhotoController;
 use FreePBX\modules\Xmlphonebook\PublicLink;
 use FreePBX\modules\Xmlphonebook\Settings;
 use FreePBX\modules\Xmlphonebook\Storage\ModuleConfigStore;
@@ -60,6 +61,11 @@ class Xmlphonebook extends FreePBX_Helpers implements BMO
             $this->clients(),
             error_log(...),
         );
+    }
+
+    public function photos(): PhotoController
+    {
+        return new PhotoController(new AccessPolicy($this->rules()), $this->contacts(), error_log(...));
     }
 
     public function settings(): Settings

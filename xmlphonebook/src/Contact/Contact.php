@@ -11,6 +11,7 @@ final class Contact
         public readonly string $company,
         public readonly array $numbers,
         public readonly string $displayName = '',
+        public readonly ?int $photoId = null,
     ) {
     }
 }

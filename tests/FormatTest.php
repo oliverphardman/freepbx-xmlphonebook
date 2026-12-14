@@ -93,6 +93,28 @@ final class FormatTest extends TestCase
         self::assertSame([['Work', 'Phone'], ['Home', 'Phone'], ['Work', 'Cell']], $types);
     }
 
+    public function testZoiperLinksToPhotos(): void
+    {
+        $numbers = [PhoneNumber::tryCreate('1', PhoneType::Work)];
+        $xml = $this->render(PhonebookFormat::Zoiper, [
+            new Contact('Ada', 'Lovelace', '', $numbers, 'Ada Lovelace', 7),
+            new Contact('Alan', 'Turing', '', $numbers, 'Alan Turing'),
+        ]);
+
+        self::assertSame('http://pbx/xmlphonebook/photo_7.png', (string) $xml->Contact[0]->Avatar->URL);
+        self::assertCount(0, $xml->Contact[1]->Avatar);
+    }
+
+    public function testCachedCopiesAreSeparatePerAddressWhenTheyContainUrls(): void
+    {
+        foreach ([PhonebookFormat::Zoiper, PhonebookFormat::Cisco] as $format) {
+            self::assertNotSame(
+                (new FeedRequest($format, 1, 'http://a/x.xml'))->variant(),
+                (new FeedRequest($format, 1, 'http://b/x.xml'))->variant(),
+            );
+        }
+    }
+
     public function testCiscoPagesAfterThirtyTwoEntries(): void
     {
         $contacts = array_map(fn (int $i) => $this->contact("P$i", (string) $i), range(1, 70));

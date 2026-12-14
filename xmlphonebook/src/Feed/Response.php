@@ -16,6 +16,11 @@ final class Response
         return new self(200, 'text/xml; charset=UTF-8', $body);
     }
 
+    public static function png(string $body): self
+    {
+        return new self(200, 'image/png', $body);
+    }
+
     public static function error(int $status, string $message): self
     {
         return new self($status, 'text/plain; charset=UTF-8', $message);

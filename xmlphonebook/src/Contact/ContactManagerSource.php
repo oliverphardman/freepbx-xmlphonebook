@@ -30,11 +30,12 @@ final class ContactManagerSource implements ContactSource
     public function contactsIn(array $groupIds): array
     {
         $contacts = [];
-        foreach (array_intersect($groupIds, array_keys($this->availableGroups())) as $groupId) {
-            foreach ($this->contactManager->getEntriesByGroupID($groupId) as $entry) {
-                $contact = $this->toContact($entry);
-                if ($contact !== null) {
-                    $contacts[serialize($contact)] = $contact;
+        foreach ($this->entriesIn($groupIds) as $id => $entry) {
+            $contact = $this->toContact($id, $entry);
+            if ($contact !== null) {
+                $key = serialize([$contact->displayName, $contact->firstName, $contact->lastName, $contact->company, $contact->numbers]);
+                if (!isset($contacts[$key]) || $contacts[$key]->photoId === null) {
+                    $contacts[$key] = $contact;
                 }
             }
         }
@@ -42,7 +43,33 @@ final class ContactManagerSource implements ContactSource
         return array_values($contacts);
     }
 
-    private function toContact(array $entry): ?Contact
+    public function photo(int $photoId, array $groupIds): ?string
+    {
+        foreach ($this->entriesIn($groupIds) as $id => $entry) {
+            if ($id !== $photoId) {
+                continue;
+            }
+            $image = ($entry['type'] ?? '') === 'internal'
+                ? $this->contactManager->getImageByID($entry['user'], false, 'internal')
+                : $this->contactManager->getImageByID($id, false, 'external');
+
+            return $image['image'] ?? null;
+        }
+
+        return null;
+    }
+
+    /** @return iterable<int, array> entries of the shared groups, keyed by entry ID */
+    private function entriesIn(array $groupIds): iterable
+    {
+        foreach (array_intersect($groupIds, array_keys($this->availableGroups())) as $groupId) {
+            foreach ($this->contactManager->getEntriesByGroupID($groupId) as $id => $entry) {
+                yield (int) $id => $entry;
+            }
+        }
+    }
+
+    private function toContact(int $id, array $entry): ?Contact
     {
         $firstName = trim((string) ($entry['fname'] ?? ''));
         $lastName = trim((string) ($entry['lname'] ?? ''));
@@ -60,6 +87,7 @@ final class ContactManagerSource implements ContactSource
                 $company,
                 $numbers,
                 trim((string) ($entry['displayname'] ?? '')) ?: trim("$firstName $lastName"),
+                empty($entry['image']) ? null : $id,
             );
     }
 

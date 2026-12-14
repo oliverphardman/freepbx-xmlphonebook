@@ -13,6 +13,11 @@ final class SortedContactSource implements ContactSource
         return $this->source->availableGroups();
     }
 
+    public function photo(int $photoId, array $groupIds): ?string
+    {
+        return $this->source->photo($photoId, $groupIds);
+    }
+
     public function contactsIn(array $groupIds): array
     {
         $contacts = $this->source->contactsIn($groupIds);

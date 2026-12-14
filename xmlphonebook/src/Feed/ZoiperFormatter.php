@@ -2,11 +2,17 @@
 
 namespace FreePBX\modules\Xmlphonebook\Feed;
 
+use Closure;
 use FreePBX\modules\Xmlphonebook\Contact\PhoneType;
 use XMLWriter;
 
 final class ZoiperFormatter extends XmlFormatter
 {
+    /** @param Closure(int): string $photoUrl */
+    public function __construct(private readonly Closure $photoUrl)
+    {
+    }
+
     protected function rootElement(): string
     {
         return 'Contacts';
@@ -30,6 +36,11 @@ final class ZoiperFormatter extends XmlFormatter
                 $xml->writeElement('Type', $number->type === PhoneType::Home ? 'Home' : 'Work');
                 $xml->writeElement('Type', $number->type === PhoneType::Mobile ? 'Cell' : 'Phone');
                 $xml->writeElement('Phone', $number->number);
+                $xml->endElement();
+            }
+            if ($contact->photoId !== null) {
+                $xml->startElement('Avatar');
+                $this->writeText($xml, 'URL', ($this->photoUrl)($contact->photoId));
                 $xml->endElement();
             }
             $xml->endElement();

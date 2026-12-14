@@ -27,6 +27,11 @@ final class ContactManagerSourceTest extends TestCase
             {
                 return $this->entries[$id] ?? [];
             }
+
+            public function getImageByID(int $id, bool $email, string $type): array
+            {
+                return ['image' => "$type $id"];
+            }
         });
     }
 
@@ -91,6 +96,28 @@ final class ContactManagerSourceTest extends TestCase
         $contacts = $this->source([1 => [$zed, $abel], 3 => [$zed]])->contactsIn([1, 3]);
 
         self::assertSame(['Zed', 'Abel'], array_column($contacts, 'lastName'));
+    }
+
+    public function testPhotosAreOnlyServedFromTheAllowedGroups(): void
+    {
+        $source = $this->source([
+            1 => [5 => $this->entry('Bob', 'Staff', [$this->number('1')], ['image' => true, 'type' => 'internal', 'user' => 9])],
+            3 => [7 => $this->entry('Ada', 'Lovelace', [$this->number('2')], ['image' => true, 'type' => 'external'])],
+        ]);
+
+        self::assertSame([5, 7], array_column($source->contactsIn([1, 3]), 'photoId'));
+        self::assertSame('internal 9', $source->photo(5, [1]));
+        self::assertSame('external 7', $source->photo(7, [1, 3]));
+        self::assertNull($source->photo(7, [1]));
+        self::assertNull($source->photo(99, [1, 3]));
+    }
+
+    public function testDuplicatesKeepThePhoto(): void
+    {
+        $plain = $this->entry('Amy', 'Zed', [$this->number('1')]);
+        $source = $this->source([1 => [4 => $plain], 3 => [8 => ['image' => true] + $plain]]);
+
+        self::assertSame([8], array_column($source->contactsIn([1, 3]), 'photoId'));
     }
 
     public function testSortsByDisplayName(): void

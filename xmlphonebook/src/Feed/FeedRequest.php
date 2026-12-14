@@ -43,15 +43,22 @@ final class FeedRequest
             PhonebookFormat::Cisco => new CiscoFormatter($this->page, $this->pageUrl(...)),
             PhonebookFormat::Snom => new SnomFormatter(),
             PhonebookFormat::Polycom => new PolycomFormatter(),
-            PhonebookFormat::Zoiper => new ZoiperFormatter(),
+            PhonebookFormat::Zoiper => new ZoiperFormatter($this->photoUrl(...)),
         };
     }
 
     public function variant(): string
     {
-        return $this->format === PhonebookFormat::Cisco
-            ? "{$this->format->value}|{$this->pageUrl($this->page)}"
-            : $this->format->value;
+        return match ($this->format) {
+            PhonebookFormat::Cisco => "{$this->format->value}|{$this->pageUrl($this->page)}",
+            PhonebookFormat::Zoiper => "{$this->format->value}|$this->url",
+            default => $this->format->value,
+        };
+    }
+
+    private function photoUrl(int $photoId): string
+    {
+        return dirname($this->url) . "/photo_$photoId.png";
     }
 
     private function pageUrl(int $page): string

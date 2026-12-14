@@ -24,7 +24,10 @@ URLs are `<server>:<port>/xmlphonebook/<file>`. Only the Grandstream download ha
 | `phonebook_snom.xml` | Snom | Vendor documented, marked deprecated by Snom |
 | `phonebook_cisco.xml` | Cisco IP Phone services | 32 entries a page with soft keys; paging unverified |
 | `phonebook_polycom.xml` | Poly / Polycom | Layout from older guides and community examples |
-| `phonebook_zoiper.xml` | Zoiper 5 PRO XML contact service | Vendor documented |
+| `phonebook_zoiper.xml` | Zoiper 5 PRO XML contact service | Vendor documented, includes photos |
+
+Only the Zoiper format links to contact photos. They are served as `<server>:<port>/xmlphonebook/photo_<id>.png`, under
+the same access rules as the phone book.
 
 Polycom phones fetch fixed names from a provisioning server, so `000000000000-directory.xml` and
 `<MAC>-directory.xml` also return the Polycom format.
