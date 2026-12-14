@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.0.2](https://github.com/oliverphardman/freepbx-xmlphonebook/compare/v17.0.1...v17.0.2) (2026-12-14)
+
+
+### Fixes
+
+* **ui:** add space below the cache Save button ([#3](https://github.com/oliverphardman/freepbx-xmlphonebook/issues/3)) ([6f70ca9](https://github.com/oliverphardman/freepbx-xmlphonebook/commit/6f70ca92893b28f121d0b4a30b308187cb851ae7))
+
 ## 17.0.1 (2026-12-13)
 
 
