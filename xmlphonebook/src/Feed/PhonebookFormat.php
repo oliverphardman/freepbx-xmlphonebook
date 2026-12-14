@@ -9,4 +9,5 @@ enum PhonebookFormat: string
     case Cisco = 'cisco';
     case Snom = 'snom';
     case Polycom = 'polycom';
+    case Zoiper = 'zoiper';
 }

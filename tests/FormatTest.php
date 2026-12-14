@@ -35,6 +35,7 @@ final class FormatTest extends TestCase
             [PhonebookFormat::Cisco, 'CiscoIPPhoneDirectory'],
             [PhonebookFormat::Snom, 'SnomIPPhoneDirectory'],
             [PhonebookFormat::Polycom, 'directory'],
+            [PhonebookFormat::Zoiper, 'Contacts'],
         ];
     }
 
@@ -72,6 +73,24 @@ final class FormatTest extends TestCase
         self::assertCount(2, $xml->item_list->item);
         self::assertSame(str_repeat('é', 20), (string) $xml->item_list->item[0]->fn);
         self::assertSame('2', (string) $xml->item_list->item[1]->ct);
+    }
+
+    public function testZoiperDescribesEachNumberWithTwoTypes(): void
+    {
+        $numbers = array_map(
+            static fn (PhoneType $type) => PhoneNumber::tryCreate((string) strlen($type->name), $type),
+            [PhoneType::Work, PhoneType::Home, PhoneType::Mobile],
+        );
+        $xml = $this->render(PhonebookFormat::Zoiper, [new Contact('Ada', 'Lovelace', 'Smith & Co', $numbers)]);
+
+        self::assertSame('1', (string) $xml->Contact['id']);
+        self::assertSame('Ada Lovelace', (string) $xml->Contact->Name->Display);
+        self::assertSame('Smith & Co', (string) $xml->Contact->Info->Company);
+        $types = [];
+        foreach ($xml->Contact->Phone as $phone) {
+            $types[] = [(string) $phone->Type[0], (string) $phone->Type[1]];
+        }
+        self::assertSame([['Work', 'Phone'], ['Home', 'Phone'], ['Work', 'Cell']], $types);
     }
 
     public function testCiscoPagesAfterThirtyTwoEntries(): void

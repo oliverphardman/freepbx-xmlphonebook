@@ -43,6 +43,7 @@ final class FeedRequest
             PhonebookFormat::Cisco => new CiscoFormatter($this->page, $this->pageUrl(...)),
             PhonebookFormat::Snom => new SnomFormatter(),
             PhonebookFormat::Polycom => new PolycomFormatter(),
+            PhonebookFormat::Zoiper => new ZoiperFormatter(),
         };
     }
 

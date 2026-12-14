@@ -50,7 +50,7 @@
 	</form>
 
 	<h2><?= _('Phones seen') ?></h2>
-	<p><?= _('URLs end /phonebook_grandstream.xml, /phonebook_yealink.xml, /phonebook_cisco.xml, /phonebook_snom.xml or /phonebook_polycom.xml.') ?></p>
+	<p><?= _('URLs end /phonebook_grandstream.xml, /phonebook_yealink.xml, /phonebook_cisco.xml, /phonebook_snom.xml, /phonebook_polycom.xml or /phonebook_zoiper.xml.') ?></p>
 	<table class="table table-striped">
 		<thead>
 			<tr><th><?= _('IP address') ?></th><th><?= _('Last request') ?></th></tr>
