@@ -1,5 +1,14 @@
 # Changelog
 
+## [17.0.3](https://github.com/oliverphardman/freepbx-xmlphonebook/compare/v17.0.2...v17.0.3) (2026-12-14)
+
+
+### Features
+
+* add a contact order setting ([bfdcb9a](https://github.com/oliverphardman/freepbx-xmlphonebook/commit/bfdcb9a9b9a1fb9dc387c3e8c278d4cbbdb29599))
+* add a Zoiper phone book format ([4135929](https://github.com/oliverphardman/freepbx-xmlphonebook/commit/4135929d8fc1c234078e5c8d04b376ef20740791))
+* include contact photos in the Zoiper phone book ([ee090ec](https://github.com/oliverphardman/freepbx-xmlphonebook/commit/ee090ecefe877c0ee1aaaa98d6a77214960d260e))
+
 ## [17.0.2](https://github.com/oliverphardman/freepbx-xmlphonebook/compare/v17.0.1...v17.0.2) (2026-12-14)
 
 
