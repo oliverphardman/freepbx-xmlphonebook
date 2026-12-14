@@ -2,6 +2,7 @@
 
 use FreePBX\modules\Xmlphonebook\Contact\ContactManagerSource;
 use FreePBX\modules\Xmlphonebook\Contact\PhoneType;
+use FreePBX\modules\Xmlphonebook\Contact\SortedContactSource;
 use PHPUnit\Framework\TestCase;
 
 final class ContactManagerSourceTest extends TestCase
@@ -83,12 +84,26 @@ final class ContactManagerSourceTest extends TestCase
         self::assertSame([], $source->contactsIn([1]));
     }
 
-    public function testRemovesDuplicatesAndSortsByName(): void
+    public function testRemovesDuplicatesAndKeepsTheOriginalOrder(): void
     {
         $zed = $this->entry('Amy', 'Zed', [$this->number('1')]);
         $abel = $this->entry('Bob', 'Abel', [$this->number('2')]);
         $contacts = $this->source([1 => [$zed, $abel], 3 => [$zed]])->contactsIn([1, 3]);
 
-        self::assertSame(['Abel', 'Zed'], array_column($contacts, 'lastName'));
+        self::assertSame(['Zed', 'Abel'], array_column($contacts, 'lastName'));
+    }
+
+    public function testSortsByDisplayName(): void
+    {
+        $source = new SortedContactSource($this->source([3 => [
+            $this->entry('Zoe', 'Abel', [$this->number('1')]),
+            $this->entry('Alan', 'Abel', [$this->number('4')]),
+            $this->entry('Al', 'Zed', [$this->number('5')]),
+            $this->entry('amy', 'Zed', [$this->number('2')]),
+            $this->entry('Bob', 'Young', [$this->number('3')], ['displayname' => 'Plumber']),
+        ]]));
+
+        self::assertSame(['Al Zed', 'Alan Abel', 'amy Zed', 'Plumber', 'Zoe Abel'], array_column($source->contactsIn([3]), 'displayName'));
+        self::assertSame([1 => 'Staff', 3 => 'Google'], $source->availableGroups());
     }
 }

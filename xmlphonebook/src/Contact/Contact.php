@@ -10,6 +10,7 @@ final class Contact
         public readonly string $lastName,
         public readonly string $company,
         public readonly array $numbers,
+        public readonly string $displayName = '',
     ) {
     }
 }

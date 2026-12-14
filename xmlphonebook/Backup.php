@@ -9,7 +9,7 @@ class Backup extends Base\BackupBase
     public function runBackup($id, $transaction)
     {
         $this->addDependency('contactmanager');
-        $this->addConfigs(['cacheMinutes' => $this->FreePBX->Xmlphonebook->settings()->cacheMinutes(), 'rules' => array_map(
+        $this->addConfigs(['cacheMinutes' => $this->FreePBX->Xmlphonebook->settings()->cacheMinutes(), 'contactOrder' => $this->FreePBX->Xmlphonebook->settings()->contactOrder()->value, 'rules' => array_map(
             static fn ($rule): array => [
                 'network' => (string) $rule->network,
                 'description' => $rule->description,

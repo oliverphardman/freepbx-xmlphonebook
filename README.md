@@ -31,6 +31,8 @@ Polycom phones fetch fixed names from a provisioning server, so `000000000000-di
 
 ## Options
 
+- **Contact order**: **Display name (A-Z)** by default, or **Original**, the order contacts were added to Contact
+  Manager. Some phones sort the list themselves.
 - **Cache** (off by default): keeps the generated XML for up to 1440 minutes. Access rules are still checked on every
   request. Contact changes wait for the cache to expire; saving the setting clears it.
 

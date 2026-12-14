@@ -4,6 +4,7 @@ use FreePBX\modules\Xmlphonebook\Client\ClientLog;
 use FreePBX\modules\Xmlphonebook\Contact\ContactSource;
 use FreePBX\modules\Xmlphonebook\Feed\CachedPhonebookBuilder;
 use FreePBX\modules\Xmlphonebook\Feed\PhonebookBuilder;
+use FreePBX\modules\Xmlphonebook\Contact\ContactOrder;
 use FreePBX\modules\Xmlphonebook\Settings;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -82,6 +83,18 @@ final class CacheAndClientTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         (new Settings(new ArrayStore()))->setCacheMinutes($value);
+    }
+
+    public function testContactOrderDefaultsToDisplayNameAndCanBeChanged(): void
+    {
+        $settings = new Settings(new ArrayStore());
+
+        self::assertSame(ContactOrder::DisplayName, $settings->contactOrder());
+        $settings->setContactOrder('original');
+        self::assertSame(ContactOrder::Original, $settings->contactOrder());
+
+        $this->expectException(InvalidArgumentException::class);
+        $settings->setContactOrder('random');
     }
 
     public function testKeepsOneEntryPerAddressMostRecentFirst(): void

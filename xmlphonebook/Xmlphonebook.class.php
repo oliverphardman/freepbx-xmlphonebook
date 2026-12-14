@@ -12,7 +12,9 @@ use FreePBX\modules\Xmlphonebook\Access\PdoRuleRepository;
 use FreePBX\modules\Xmlphonebook\Access\RuleRepository;
 use FreePBX\modules\Xmlphonebook\Client\ClientLog;
 use FreePBX\modules\Xmlphonebook\Contact\ContactManagerSource;
+use FreePBX\modules\Xmlphonebook\Contact\ContactOrder;
 use FreePBX\modules\Xmlphonebook\Contact\ContactSource;
+use FreePBX\modules\Xmlphonebook\Contact\SortedContactSource;
 use FreePBX\modules\Xmlphonebook\Feed\CachedPhonebookBuilder;
 use FreePBX\modules\Xmlphonebook\Feed\FeedController;
 use FreePBX\modules\Xmlphonebook\Feed\FeedRequest;
@@ -79,6 +81,7 @@ class Xmlphonebook extends FreePBX_Helpers implements BMO
             if ($action === 'save') {
                 $this->rules()->save($this->ruleFromRequest($_POST));
             } elseif ($action === 'settings') {
+                $this->settings()->setContactOrder((string) ($_POST['contactOrder'] ?? ''));
                 $this->settings()->setCacheMinutes((string) ($_POST['cacheMinutes'] ?? ''));
                 $this->store()->clear(CachedPhonebookBuilder::BUCKET);
             }
@@ -96,6 +99,7 @@ class Xmlphonebook extends FreePBX_Helpers implements BMO
                 'rules' => $this->rules()->all(),
                 'groups' => $groups,
                 'cacheMinutes' => $this->settings()->cacheMinutes(),
+                'contactOrder' => $this->settings()->contactOrder(),
                 'clients' => $this->clients()->recent(),
                 'error' => $this->error,
             ]);
@@ -159,7 +163,9 @@ class Xmlphonebook extends FreePBX_Helpers implements BMO
 
     private function contacts(): ContactSource
     {
-        return new ContactManagerSource($this->FreePBX->Contactmanager);
+        $source = new ContactManagerSource($this->FreePBX->Contactmanager);
+
+        return $this->settings()->contactOrder() === ContactOrder::Original ? $source : new SortedContactSource($source);
     }
 
     private function publicLink(): PublicLink

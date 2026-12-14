@@ -38,13 +38,8 @@ final class ContactManagerSource implements ContactSource
                 }
             }
         }
-        $contacts = array_values($contacts);
-        usort($contacts, static fn (Contact $a, Contact $b): int => strnatcasecmp(
-            "$a->lastName $a->firstName",
-            "$b->lastName $b->firstName",
-        ));
 
-        return $contacts;
+        return array_values($contacts);
     }
 
     private function toContact(array $entry): ?Contact
@@ -59,7 +54,13 @@ final class ContactManagerSource implements ContactSource
 
         return $firstName . $lastName === '' || $numbers === []
             ? null
-            : new Contact($firstName, $lastName, $company, $numbers);
+            : new Contact(
+                $firstName,
+                $lastName,
+                $company,
+                $numbers,
+                trim((string) ($entry['displayname'] ?? '')) ?: trim("$firstName $lastName"),
+            );
     }
 
     /** @return list<PhoneNumber> */

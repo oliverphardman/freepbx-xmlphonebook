@@ -36,9 +36,17 @@
 		</tbody>
 	</table>
 
-	<h2><?= _('Cache') ?></h2>
+	<h2><?= _('Settings') ?></h2>
 	<form method="post" action="config.php?display=xmlphonebook">
 		<input type="hidden" name="action" value="settings">
+		<div class="form-group">
+			<label for="contactOrder"><?= _('Contact order') ?></label>
+			<select class="form-control" id="contactOrder" name="contactOrder">
+				<option value="display_name"<?= $contactOrder->value === 'display_name' ? ' selected' : '' ?>><?= _('Display name (A-Z)') ?></option>
+				<option value="original"<?= $contactOrder->value === 'original' ? ' selected' : '' ?>><?= _('Original') ?></option>
+			</select>
+			<p class="help-block"><?= _('Original keeps the order contacts were added to Contact Manager. Some phones sort the list themselves.') ?></p>
+		</div>
 		<div class="form-group">
 			<label for="cacheMinutes"><?= _('Cache the XML for this many minutes (0 = off)') ?></label>
 			<input class="form-control" type="number" id="cacheMinutes" name="cacheMinutes" min="0" max="1440" required value="<?= $cacheMinutes ?>">
