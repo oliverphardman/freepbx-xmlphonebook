@@ -8,6 +8,8 @@ Serves Contact Manager groups to desk phones as XML phone books for several phon
 Each rule in **Applications > XML Phonebook** lets an IP address or network read selected groups. Unlisted addresses
 get `403 Forbidden`. A client matching several rules sees the groups of all of them. Private groups are never served.
 
+![XML Phonebook admin page listing access rules, cache setting and phones seen](docs/image.png)
+
 For open access, add a rule for `0.0.0.0/0` (IPv4) or `::/0` (IPv6). Anyone who can reach the web server can then
 download that rule's groups.
 
